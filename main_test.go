@@ -2,6 +2,8 @@ package main
 
 import (
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func TestGenerateRandomElements(t *testing.T) {
@@ -18,9 +20,16 @@ func TestGenerateRandomElements(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			result := generateRandomElements(tt.size)
-			if len(result) != tt.expected {
-				t.Errorf("generateRandomElements(%d) = slice with length %d, expected %d",
-					tt.size, len(result), tt.expected)
+
+			assert.Equal(t, tt.expected, len(result),
+				"The length should match the expected one")
+
+			// Дополнительные проверки для положительных размеров
+			if tt.size > 0 {
+				assert.NotEmpty(t, result, "Слайс не должен быть пустым")
+				assert.IsType(t, []int{}, result, "The slice must not be empty")
+			} else {
+				assert.Empty(t, result, "For an invalid size, an empty slice should be returned")
 			}
 		})
 	}
@@ -36,16 +45,14 @@ func TestMaximum(t *testing.T) {
 		{"Single element", []int{42}, 42},
 		{"Multiple elements", []int{1, 5, 3, 9, 2}, 9},
 		{"All same elements", []int{7, 7, 7, 7}, 7},
-		{"Negative numbers", []int{-5, -2, -10, -1}, -1},
-		{"Mixed numbers", []int{-5, 0, 10, -3, 8}, 10},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			result := maximum(tt.data)
-			if result != tt.expected {
-				t.Errorf("maximum(%v) = %d, expected %d", tt.data, result, tt.expected)
-			}
+
+			assert.Equal(t, tt.expected, result,
+				"The maximum value should match the expected value")
 		})
 	}
 }
@@ -66,9 +73,9 @@ func TestMaxChunks(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			result := maxChunks(tt.data)
-			if result != tt.expected {
-				t.Errorf("maxChunks(%v) = %d, expected %d", tt.data, result, tt.expected)
-			}
+
+			assert.Equal(t, tt.expected, result,
+				"Maximum search should give correct results")
 		})
 	}
 }

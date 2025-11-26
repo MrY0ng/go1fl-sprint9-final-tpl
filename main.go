@@ -27,7 +27,7 @@ func generateRandomElements(size int) []int {
 
 	// заполнение слайса случайными числами
 	for i := range data {
-		data[i] = rnd.Intn(size * 10) // задаём разнообразие чисел
+		data[i] = rnd.Int()
 	}
 
 	return data
@@ -83,20 +83,9 @@ func maxChunks(data []int) int {
 		go func(i, start, end int) {
 			defer wg.Done()
 
-			// проверка валидности индексов
-			if start >= end {
-				maxValues[i] = 0
-				return
-			}
-
 			// нахождение максимума в части слайса
-			chunkMax := data[start]
-			for j := start; j < end; j++ {
-				if data[j] > chunkMax {
-					chunkMax = data[j]
-				}
-			}
-			maxValues[i] = chunkMax
+			chunk := data[start:end]
+			maxValues[i] = maximum(chunk)
 
 		}(i, start, end)
 
